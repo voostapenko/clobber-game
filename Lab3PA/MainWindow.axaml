@@ -1,0 +1,67 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="using:Lab3PA"
+        mc:Ignorable="d" d:DesignWidth="500" d:DesignHeight="650"
+        x:Class="Lab3PA.MainWindow"
+        Title="Клоббер (Clobber)" Width="500" Height="650"
+        WindowStartupLocation="CenterScreen">
+
+    <DockPanel LastChildFill="True">
+        <Border DockPanel.Dock="Top" Background="#F0F0F0" Padding="10" 
+                BorderBrush="Gray" BorderThickness="0,0,0,1"
+                TextElement.Foreground="Black">
+            
+            <StackPanel Spacing="10">
+                <TextBlock Text="Clobber Game" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center"/>
+                
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="15">
+                    <TextBlock Text="Складність:" VerticalAlignment="Center"/>
+                    <ComboBox Name="DifficultyCombo" SelectedIndex="0" Width="100">
+                        <ComboBoxItem>Easy</ComboBoxItem>
+                        <ComboBoxItem>Medium</ComboBoxItem>
+                        <ComboBoxItem>Hard</ComboBoxItem>
+                    </ComboBox>
+                    <!-- Для кнопки теж явно задаємо чорний колір -->
+                    <Button Content="Restart" Click="OnRestartClick" Foreground="Black"/>
+                </StackPanel>
+                
+                <TextBlock Name="StatusText" Text="Ваш хід (БІЛІ)" 
+                           HorizontalAlignment="Center" FontWeight="Bold" Foreground="DarkBlue"/>
+            </StackPanel>
+        </Border>
+
+        <Border Padding="20">
+            <ItemsControl Name="BoardContainer">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Rows="6" Columns="5"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="local:CellVM">
+                        <Button Background="{Binding BackgroundBrush}"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                BorderThickness="1" BorderBrush="Gray"
+                                Click="OnCellClick"
+                                Tag="{Binding}">
+                            <Panel>
+                                <Ellipse Width="40" Height="40"
+                                         Fill="{Binding PieceBrush}"
+                                         IsVisible="{Binding HasPiece}"
+                                         Stroke="Gray" StrokeThickness="1"/>
+                                
+                                <Ellipse Width="46" Height="46"
+                                         Stroke="Gold" StrokeThickness="4"
+                                         IsVisible="{Binding IsSelected}"/>
+                            </Panel>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Border>
+    </DockPanel>
+</Window>
